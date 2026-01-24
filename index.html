@@ -3,42 +3,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Circular Progress</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="skill">
-    <div class="outer">
-        <div class="inner">
-            <div id="number">
-                
+
+<div class="container">
+
+    <div class="skill">
+        <div class="outer">
+            <div class="inner">
+                <div id="number">0%</div>
             </div>
         </div>
+
+        <svg width="160" height="160">
+            <defs>
+                <linearGradient id="GradientColor">
+                    <stop offset="0%" stop-color="#e91e63"/>
+                    <stop offset="100%" stop-color="#673ab7"/>
+                </linearGradient>
+            </defs>
+            <circle id="progressCircle" cx="80" cy="80" r="70"/>
+        </svg>
     </div>
 
+    <!-- INPUT + BUTTON -->
+    <input type="number" id="inputValue" placeholder="Enter percentage (0-100)">
+    <button onclick="updateProgress()">Update</button>
 
+</div>
 
-    <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="160px" height="160px">
-    <defs>
-        <linearGradient id="GradientColor">
-            <stop offset="0%" stop-color="#e91e63"/>
-            <stop offset="100%" stop-color="#673ab7"/>
-        </linearGradient>
-    </defs>
-    <circle cx="80" cy="80" r="70" stroke-linecap="round"/>
-</svg>
-</div>    
 <script>
-    let number = document.getElementById("number");
-    let counter = 0;
-    setInterval(() => {
-        if(counter == 65){
-            clearInterval()
-            } else{
-        counter += 1;
-        number.innerHTML = counter + "%";
-            }
-    },  30);
+    const number = document.getElementById("number");
+    const circle = document.getElementById("progressCircle");
+
+    const circumference = 472;
+    circle.style.strokeDasharray = circumference;
+    circle.style.strokeDashoffset = circumference;
+
+    function updateProgress() {
+        let value = document.getElementById("inputValue").value;
+
+        if (value < 0 || value > 100 || value === "") {
+            alert("0 to 100 kula number kudu da 😄");
+            return;
+        }
+
+        number.innerHTML = value + "%";
+
+        let offset = circumference - (value / 100) * circumference;
+        circle.style.strokeDashoffset = offset;
+    }
 </script>
+
 </body>
 </html>

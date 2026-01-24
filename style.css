@@ -2,8 +2,9 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'poppins', sans-serif;
+    font-family: poppins, sans-serif;
 }
+
 body{
     background-color: #e3edf7;
     height: 100vh;
@@ -11,20 +12,27 @@ body{
     align-items: center;
     justify-content: center;
 }
+
+.container{
+    text-align: center;
+}
+
 .skill{
     width: 160px;
     height: 160px;
-    /* background-color: cornflowerblue; */
     position: relative;
+    margin-bottom: 20px;
 }
+
 .outer{
     height: 160px;
     width: 160px;
     border-radius: 50%;
-    box-shadow: 6px 6px 10px -1px rgba(0,0,0,0.2),
-                -6px -6px 10px -1px rgba(255,255,255,0.7);
     padding: 20px;
+    box-shadow: 6px 6px 10px rgba(0,0,0,0.2),
+                -6px -6px 10px rgba(255,255,255,0.7);
 }
+
 .inner{
     height: 120px;
     width: 120px;
@@ -32,31 +40,41 @@ body{
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: inset 4px 4px 6px -1px rgba(0,0,0,0.2),
-                inset -4px -4px 6px -1px rgba(255,255,255,0.7)
-                -0.5px -0.5px 0px rgba(255, 255, 255, 1)
-                0.5px 0.5px 0px rgba(0,0,0,0.15),
-                0px 12px 10px -10px rgba(0,0,0,0.05);
+    box-shadow: inset 4px 4px 6px rgba(0,0,0,0.2),
+                inset -4px -4px 6px rgba(255,255,255,0.7);
 }
+
 #number{
+    font-size: 22px;
     font-weight: 600;
     color: #555;
 }
+
 circle{
     fill: none;
     stroke: url(#GradientColor);
     stroke-width: 20px;
-    stroke-dasharray: 472;
-    stroke-dashoffset: 472;
-    animation: anim 2s linear forwards;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.8s ease;
 }
+
 svg{
     position: absolute;
     top: 0;
     left: 0;
 }
-@keyframes anim{
-    100%{
-        stroke-dashoffset: 165;
-    }
+
+input{
+    padding: 8px;
+    width: 200px;
+    margin-bottom: 10px;
+}
+
+button{
+    padding: 8px 20px;
+    background: #673ab7;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
 }
